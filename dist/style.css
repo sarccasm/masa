@@ -102,15 +102,35 @@ h3 { font-size: clamp(1.55rem, 2.7vw, 2.2rem); line-height: 1.12; }
 .contours i:nth-child(6) { --ring: 30%; }
 .spark { position: absolute; top: 26%; right: 24%; color: #fff3d7; font: 2rem var(--serif); }
 .services {
-  display: grid;
-  grid-template-columns: .9fr 1.1fr;
-  gap: clamp(24px, 6vw, 84px);
   border-top: 1px solid var(--line);
   padding-block: clamp(38px, 7vw, 82px);
 }
-.service-list { border-top: 1px solid var(--line); }
-.service-list article { padding-block: 20px; border-bottom: 1px solid var(--line); }
+.service-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+.service-list article {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(20px, 3vw, 30px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff8f1;
+}
 .service-list p, .approach p { margin: 10px 0 0; color: var(--muted); max-width: 44ch; }
+.service-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+  margin: auto 0 0;
+  padding-top: 24px;
+}
+.service-details dt { color: var(--muted); font-size: .8rem; }
+.service-details dd { margin: 2px 0 0; color: var(--wine); font-weight: 700; }
+.service-link { align-self: flex-start; margin-top: 16px; font-weight: 650; }
+.service-list article:last-child .service-link { margin-top: auto; padding-top: 24px; }
 .approach { background: #f2e1db; border-block: 1px solid var(--line); }
 .approach-inner { padding-block: 38px; display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(18px, 6vw, 84px); align-items: center; }
 .approach h2 { font-size: clamp(1.8rem, 3.3vw, 3rem); }
@@ -140,10 +160,12 @@ h3 { font-size: clamp(1.55rem, 2.7vw, 2.2rem); line-height: 1.12; }
   .header { min-height: 64px; }
   .brand { font-size: 1rem; }
   .header nav { font-size: .8rem; }
-  .hero, .services, .approach-inner { grid-template-columns: 1fr; }
+  .hero, .approach-inner { grid-template-columns: 1fr; }
   .art { width: min(100%, 310px); aspect-ratio: 6 / 5; }
 }
 @media (max-width: 380px) {
+  .header, .header nav { gap: 8px; }
+  .header .header-book { padding-inline: 8px; }
   .brand { gap: 5px; }
   .brand span { width: 27px; height: 32px; }
   h1 { font-size: 3rem; }
@@ -173,17 +195,6 @@ h3 { font-size: clamp(1.55rem, 2.7vw, 2.2rem); line-height: 1.12; }
   font-size: .83rem;
   font-weight: 600;
   color: var(--wine);
-}
-.service-list {
-  display: grid;
-  gap: 12px;
-  border: 0;
-}
-.service-list article {
-  padding: 20px 22px;
-  border: 1px solid var(--line);
-  border-radius: 5px;
-  background: #fff8f1;
 }
 .approach-inner { align-items: start; }
 .approach-details {
